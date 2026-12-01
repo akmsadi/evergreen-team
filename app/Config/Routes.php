@@ -43,6 +43,7 @@ $routes->post('/admin/venues/(:num)/delete', [AdminVenues::class, 'delete']);
 $routes->get('/admin/matches', [AdminMatches::class, 'index']);
 $routes->get('/admin/matches/create', [AdminMatches::class, 'create']);
 $routes->get('/admin/matches/(:num)/edit', [AdminMatches::class, 'edit']);
+$routes->get('/admin/matches/(:num)/copy', [AdminMatches::class, 'copy']);
 $routes->get('/admin/matches/(:num)', [AdminMatches::class, 'show']);
 $routes->post('/admin/matches', [AdminMatches::class, 'store']);
 $routes->post('/admin/matches/(:num)/update', [AdminMatches::class, 'update']);

@@ -56,6 +56,7 @@ $otherMatches = array_values(array_filter(
                                         <a href="<?= site_url('/admin/matches/' . $match['id'] . '/start') ?>" class="btn btn-primary">Start</a>
                                     <?php endif; ?>
                                     <a href="<?= site_url('/admin/matches/' . $match['id']) ?>" class="btn btn-primary">Match Overview</a>
+                                    <a href="<?= site_url('/admin/matches/' . $match['id'] . '/copy') ?>" class="btn btn-outline-primary">Copy</a>
                                     <?php if (($match['match_status'] ?? '') === 'scheduled'): ?>
                                         <form action="<?= site_url('/admin/matches/' . $match['id'] . '/delete') ?>" method="post" onsubmit="return confirm('Archive this match? It will be hidden from the active list but not permanently removed.');">
                                             <?= csrf_field() ?>
@@ -99,6 +100,7 @@ $otherMatches = array_values(array_filter(
                                             <?php else: ?>
                                                 <a href="<?= site_url('/admin/matches/' . $match['id'] . '/edit') ?>" class="btn btn-sm btn-primary">Edit</a>
                                             <?php endif; ?>
+                                            <a href="<?= site_url('/admin/matches/' . $match['id'] . '/copy') ?>" class="btn btn-sm btn-outline-primary">Copy</a>
                                             <?php if (($match['match_status'] ?? '') === 'archived'): ?>
                                                 <form action="<?= site_url('/admin/matches/' . $match['id'] . '/permanent-delete') ?>" method="post" onsubmit="return confirm('Permanently delete this match? This will remove all match data including players, expenses, and scoreboard records and cannot be undone.');">
                                                     <?= csrf_field() ?>

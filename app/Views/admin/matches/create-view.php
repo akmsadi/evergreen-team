@@ -1,6 +1,6 @@
 <?= $this->extend('admin/template/default') ?>
 
-<?= $this->section('admin_nav') ?><?= ($match ?? null) === null ? 'create-match' : 'matches' ?><?= $this->endSection() ?>
+<?= $this->section('admin_nav') ?><?= empty($match['id']) ? 'create-match' : 'matches' ?><?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
 <div class="content-card">
@@ -10,8 +10,9 @@
             <h1 class="h2 fw-bold mb-2"><?= esc($heading) ?></h1>
             <p class="text-secondary mb-0"><?= esc($intro) ?></p>
         </div>
-        <?php if (($match ?? null) !== null): ?>
+        <?php if (!empty($match['id'])): ?>
             <div class="d-flex gap-2 flex-wrap">
+                <a href="<?= site_url('/admin/matches/' . $match['id'] . '/copy') ?>" class="btn btn-outline-primary">Copy Match</a>
                 <a href="<?= site_url('/admin/matches/' . $match['id']) ?>" class="btn btn-primary">Match Overview</a>
             </div>
         <?php endif; ?>

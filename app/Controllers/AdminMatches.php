@@ -79,6 +79,40 @@ class AdminMatches extends BaseController
         return view('admin/matches/create-view', $this->buildMatchFormViewData($match));
     }
 
+    public function copy(int $matchId): ResponseInterface|string
+    {
+        if (!session()->get('is_admin')) {
+            return redirect()->to('/admin/login');
+        }
+
+        $source = $this->matches->findWithVenue($matchId);
+
+        if ($source === null) {
+            throw PageNotFoundException::forPageNotFound('Match not found.');
+        }
+
+        // Reuse the edit form data (details + squads + captains), then turn it into a fresh "create" form.
+        $data = $this->buildMatchFormViewData($source);
+
+        $copy = $source;
+        unset($copy['id']);
+        $copy['match_status'] = 'scheduled';
+        $copy['scheduled_at'] = null;
+        $copy['toss_winner'] = null;
+        $copy['toss_decision'] = null;
+        $copy['result_type'] = null;
+        $copy['result_summary'] = null;
+
+        return view('admin/matches/create-view', array_merge($data, [
+            'match' => $copy,
+            'isMatchLocked' => false,
+            'formAction' => site_url('/admin/matches'),
+            'heading' => 'Copy Match',
+            'intro' => 'Details and squads are copied from the selected match. Set the date and adjust anything before creating.',
+            'submitLabel' => 'Create Match',
+        ]));
+    }
+
     public function store()
     {
         if (!session()->get('is_admin')) {
@@ -750,7 +784,9 @@ class AdminMatches extends BaseController
             return redirect()->to('/admin/matches/' . $matchId . '/scoreboard/preview');
         }
 
-        $matchNumber = $this->matches->where('scheduled_at <', $match['scheduled_at'])->countAllResults() + 1;
+        $matchNumber = empty($match['scheduled_at'])
+            ? $this->matches->where('id <', $matchId)->countAllResults() + 1
+            : $this->matches->where('scheduled_at <', $match['scheduled_at'])->countAllResults() + 1;
 
         $db = db_connect();
 
@@ -1128,7 +1164,9 @@ class AdminMatches extends BaseController
             throw PageNotFoundException::forPageNotFound('Match not found.');
         }
 
-        $matchNumber = $this->matches->where('scheduled_at <', $match['scheduled_at'])->countAllResults() + 1;
+        $matchNumber = empty($match['scheduled_at'])
+            ? $this->matches->where('id <', $matchId)->countAllResults() + 1
+            : $this->matches->where('scheduled_at <', $match['scheduled_at'])->countAllResults() + 1;
 
         $tossWinner = (string) ($match['toss_winner'] ?? '');
         $tossDecision = (string) ($match['toss_decision'] ?? '');

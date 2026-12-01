@@ -31,9 +31,9 @@ class Scoreboard extends BaseController
             throw PageNotFoundException::forPageNotFound('Match not found.');
         }
 
-        $matchNumber = $this->matches
-            ->where('scheduled_at <', $match['scheduled_at'])
-            ->countAllResults() + 1;
+        $matchNumber = empty($match['scheduled_at'])
+            ? $this->matches->where('id <', $matchId)->countAllResults() + 1
+            : $this->matches->where('scheduled_at <', $match['scheduled_at'])->countAllResults() + 1;
 
         $tossWinner   = (string) ($match['toss_winner'] ?? '');
         $tossDecision = (string) ($match['toss_decision'] ?? '');
