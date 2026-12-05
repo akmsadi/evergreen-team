@@ -20,11 +20,6 @@ class AdminAuth extends BaseController
     private PlayerModel $players;
     private VenueModel $venues;
 
-    protected $dropbox_client_id = 'cnhkizup2jsz2r3';
-    protected $dropbox_client_secret = '8loj5xepfbbdekz';
-    protected $dropbox_refresh_token = 'K0h1KvLhr2YAAAAAAAAAAS1Pr6FvQAKgFwgqBMIXiBNnwXnxj3oTffLoxX87Sjuq';
-
-
     public function initController(RequestInterface $request, ResponseInterface $response, LoggerInterface $logger)
     {
         parent::initController($request, $response, $logger);

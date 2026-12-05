@@ -46,6 +46,7 @@ $routes->get('/admin/matches/(:num)/edit', [AdminMatches::class, 'edit']);
 $routes->get('/admin/matches/(:num)/copy', [AdminMatches::class, 'copy']);
 $routes->get('/admin/matches/(:num)', [AdminMatches::class, 'show']);
 $routes->post('/admin/matches', [AdminMatches::class, 'store']);
+$routes->post('/admin/matches/backup', [AdminMatches::class, 'backupDatabase']);
 $routes->post('/admin/matches/(:num)/update', [AdminMatches::class, 'update']);
 $routes->post('/admin/matches/(:num)/update-status', [AdminMatches::class, 'updateStatus']);
 $routes->post('/admin/matches/(:num)/delete', [AdminMatches::class, 'delete']);

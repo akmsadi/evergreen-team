@@ -7,6 +7,7 @@ use CodeIgniter\HTTP\ResponseInterface;
 use Psr\Log\LoggerInterface;
 
 use App\Libraries\AuditLogger;
+use App\Libraries\DatabaseBackupService;
 use App\Models\MatchBallModel;
 use App\Libraries\MatchFinanceService;
 use App\Models\MatchExpenseModel;
@@ -54,6 +55,20 @@ class AdminMatches extends BaseController
             'activeNav' => 'matches',
             'matches' => $this->matches->orderedList(),
         ]);
+    }
+
+    public function backupDatabase()
+    {
+        if (!session()->get('is_admin')) {
+            return redirect()->to('/admin/login');
+        }
+
+        set_time_limit(300);
+
+        $result = (new DatabaseBackupService())->run();
+
+        return redirect()->to('/admin/matches')
+            ->with($result['success'] ? 'success' : 'error', $result['message']);
     }
 
     public function create(): ResponseInterface|string
